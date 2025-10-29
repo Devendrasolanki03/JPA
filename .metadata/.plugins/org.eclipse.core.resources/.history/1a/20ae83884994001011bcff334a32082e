@@ -1,0 +1,5 @@
+package InfoBeans.JPADemo;
+
+public class Employee {
+
+}

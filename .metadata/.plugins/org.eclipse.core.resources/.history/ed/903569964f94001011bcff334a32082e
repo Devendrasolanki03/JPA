@@ -1,0 +1,47 @@
+package InfoBeans.JPADemo;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
+/**
+ * Hello world!
+ *
+ */
+public class App 
+{
+    public static void main( String[] args )
+    {
+        System.out.println( "Hello World!" );
+        
+        EntityManagerFactory factory = Persistence.createEntityManagerFactory("JPA");
+        EntityManager em = factory.createEntityManager();
+        em.getTransaction().begin();
+        //add
+//        Employee e = new Employee(1, "DEV", 5141.0);
+//        em.persist(e);
+//        
+//        
+       //get
+//        Employee rm = em.find(Employee.class, 1);
+//        System.out.println("ID "+rm.getId() + " name "+rm.getName() + " Slary " + rm.getSalary());
+//        
+        
+        //delete
+//        Employee e = em.find(Employee.class, 1);
+//        em.remove(e);
+//        System.out.println("Deleted ");
+//        
+        //update
+        
+        Employee eu = em.find(Employee.class, 1);
+        eu.setId(2);
+        eu.setName("DEVENDRA");
+        eu.setSalary(45500.00);
+        
+        
+        em.getTransaction().commit();
+        em.close();
+        factory.close();
+    }
+}

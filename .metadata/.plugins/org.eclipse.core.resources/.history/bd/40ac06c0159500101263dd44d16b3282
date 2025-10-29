@@ -1,0 +1,83 @@
+package InfoBeans.JPADemo;
+
+import java.util.List;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+import jakarta.persistence.Query;
+
+/**
+ * Hello world!
+ *
+ */
+public class App {
+	public static void main(String[] args) {
+		System.out.println("Hello World!");
+
+		EntityManagerFactory factory = Persistence.createEntityManagerFactory("JPA");
+		EntityManager em = factory.createEntityManager();
+		em.getTransaction().begin();
+		// add
+//        Employee e = new Employee(4, "Shiv" , 7885141.0);
+//        em.persist(e);
+
+//        
+		// get
+//        Employee rm = em.find(Employee.class, 1);
+//        System.out.println("ID "+rm.getId() + " name "+rm.getName() + " Slary " + rm.getSalary());
+//        
+
+		// delete
+//        Employee e = em.find(Employee.class, 1);
+//        em.remove(e);
+//        System.out.println("Deleted ");
+//        
+		// update
+
+//        Employee eu = em.find(Employee.class, 1);
+//        eu.setName("DEVENDRA");
+//        eu.setSalary(45500.00);
+//        
+
+		// get all deta
+		String q = "from Employee";
+		Query query = em.createQuery(q);
+		List<Employee> e = query.getResultList();
+		for (Employee employee : e) {
+			System.out.println(employee);
+		}
+//        
+
+		// where
+//        String q  = " from Employee e where salary>: sl";
+//        Query query = em.createQuery(q);
+//        query.setParameter("sl", 10000);
+//        List<Employee> e = query.getResultList();
+//        for (Employee employee : e) {
+//			System.out.println(employee);
+//		}
+//        
+
+		// DElete form name
+//        String q  = "delete from Employee  where name=: n";
+//      Query query = em.createQuery(q);
+//      query.setParameter("n", "Ravi");
+//      	int x =query.executeUpdate();
+//      	if (x > 0) {
+//      		System.out.println("Deleted");
+//			
+//		} else {
+//				System.out.println("NOT Deletd ");
+//		}
+
+		// sum
+		String a = "select sum(salary) from Employee";
+		Query query2 = em.createQuery(q);
+		double r = (double) query2.getSingleResult();
+		System.out.println(r);
+		em.getTransaction().commit();
+		em.close();
+		factory.close();
+	}
+}
